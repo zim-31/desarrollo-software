@@ -28,3 +28,24 @@ function factorial_for(n){
     }
     return resultado
 }
+
+function fibo(n){
+    if (n <= 1){
+        return n
+    }else{
+        console.log(`${n}`)
+        return fibo(n-1)+fibo(n-2)
+    }
+}
+
+function cuenta_atras(n){
+    if (n === 0){
+        return console.log(`${n}:caso base`)
+    }else{
+        console.log(`${n}`)
+        return cuenta_atras(n-1)
+    }
+}
+
+cuenta_atras(10)
+fibo(10)
