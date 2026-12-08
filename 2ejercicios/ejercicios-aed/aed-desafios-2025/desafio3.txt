@@ -1,0 +1,50 @@
+En este desafío se propone el desarrollo y prueba de un programa para resolver un problema de conteo de palabras que vienen distribuidas en una matriz de caracteres.
+
+Se tiene una matriz de caracteres ya creada (que luego se indicará cómo debe ser obtenida) y un listado de palabras. Su tarea es crear un programa que busque en la matriz las palabras provenientes del listado. Las palabras pueden aparecer horizontalmente (solo de izquierda a derecha) o verticalmente (solo de arriba hacia abajo). Por simplicidad, el orden de la matriz es de 64x64. El programa debe obtener y mostrar la cantidad de veces que aparece cada palabra del listado en la matriz.
+
+Para la creación de la matriz se provee un módulo generador.py (que puede descargar comprimido haciendo click en el nombre del módulo o también haciendo click aquí) ya programado por los docentes de la Cátedra, conteniendo una función generar_matriz() que los estudiantes obligatoriamente deberán usar para crear la matriz que servirá como fuente para detectar las palabras pedidas.
+
+Su tarea:
+
+a.) Cree un proyecto nuevo en PyCharm para desarrollar el programa que necesitará en este desafío.
+
+b.) Descargue y descomprima el archivo generador.py provisto por la Cátedra, e inclúyalo en el proyecto que acaba de crear.
+
+c.) Cree un programa dentro del proyecto, e importe el módulo generador.py en ese programa.
+
+d.) En el programa que desarrolle, debe definir una lista de cadenas (con las palabras tal cual se indican más abajo) y luego invocar a la función generador.generar_matriz() pasándole como parámetro la lista de palabras que acaba de definir, para crear y obtener la matriz de caracteres que tiene que procesar. Todo debe hacerse en la forma que se indica a continuación:
+
+palabras = [
+               "libro", "ventana", "cielo", "mariposa", "camino", "esperanza",
+               "nube", "sol", "luz", "silencio", "noche", "flor"
+]
+matriz = generador.generar_matriz(palabras)
+e.) La secuencia anterior asignará en la variable matriz una referencia a una matriz de caracteres cuadrada, de orden 64*64 con caracteres aleatoriamente dispuestos, pero conteniendo en alguna parte las  cadenas de la lista palabras que se envió como parámetro. Esas palabras podrán estar contenidas entre 0 y 8 veces cada una, siempre en forma horizontal de izquierda a derecha, o en forma vertical de arriba hacia abajo.
+
+f.) La invocación matriz = generador.generar_matriz(palabras) creará exactamente la misma matriz cada vez que la ejecute, por lo que no debe preocuparse: sus datos serán siempre los mismos, siempre y cuando el parámetro sea una lista definida exactamente como se muestra en el modelo. Con otras cadenas en esa lista la matriz generada será diferente: asegúrese de invocar a la función pasando ESA lista como parámetro, con ESAS cadenas, en el MISMO orden que se muestra en el modelo. 
+
+g.) En el mismo programa, implemente un algoritmo para contar la cantidad de veces que cada palabra de la lista aparece en la matriz. Puede definir el algoritmo de conteo como prefiera, o puede implementar el algoritmo que se sugiere en el pseudocódigo que se indica más abajo.  
+
+h.) Recuerden que al tratarse de un desafío de programación, se les pedirá al final que suban el código fuente que hayan desarrollado, pero solo por razones de completitud de la tarea, y por si en algún momento fuese necesario hacer alguna revisión de ese fuente (por el motivo que sea). Para el desarrollo de sus programa, los estudiantes pueden usar las herramientas y técnicas del lenguaje que consideren oportunas, sin restricción de ningún tipo. Solo resuélvanlo. Como quieran. Como puedan. Como les parezca.
+
+
+
+Un esquema de pesudocódigo para algoritmo general podría ser el siguiente:
+
+0.) Defina una clase FrecuenciaPalabra para registros/objetos con dos atributos: self.palabra y self.cantidad. En cada objeto de esta clase, se almacenará una palabra (en el atributo self.palabra), y la cantidad de veces que esa palabra fue detectada en la matriz (en el atributo self.cantidad).
+
+1.) Defina la lista palabras, con las cadenas que se indicaron en el modelo de más arriba.
+
+2.) Invoque a la función generador.generar_matriz(), para crear la matriz en la forma que se indicó en el modelo de más arriba.
+
+3.) Defina un vector frecuencias inicialmente vacío. En este vector se guardarán luego objetos de la clase FrecuenciaPalabra a medida que sea necesario.
+
+4.) Para cada palabra en la lista palabras:
+
+4.1.) Buscar palabra en la matriz, tanto en forma vertical como horizontal, y contar cada aparición en el contador cantidad.
+4.2.) Crear un registro/objeto de tipo FrecuenciaPalabra, con la palabra que se buscó y con el valor cantidad que haya obtenido.
+4.3.) Agregar ese objeto al vector frecuencias.
+
+5.) Mostrar el arreglo frecuencias (todas las palabras acompañadas de su frecuencia de aparición en la matriz).
+
+Obviamente, deberán ser prolijos y precisos para armar el proyecto, importar el módulo, crear la lista de palabras, crear la matriz, y desarrollar el programa. Ya deben haber notado que en el pseudocódigo general que les acabamos de plantear, queda para ustedes completamente la forma de implementar el paso 4.1... Tómenlo con calma. Piensen. Compartan ideas. Usen el Foro General del Curso para consultar. Pregunten en los grupos de WSP. No duerman. 

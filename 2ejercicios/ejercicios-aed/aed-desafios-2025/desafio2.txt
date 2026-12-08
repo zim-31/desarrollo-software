@@ -1,0 +1,65 @@
+En este Desafío 02 se propone el desarrollo y prueba de un programa que implemente el cálculo de los valores de la que se conoce como Operación de Kaprekar (o bien Secuencia de Kaprekar), El matemático indio Dattatreya Ramachandra Kaprekar estudió las propiedades de ciertos números (que a la postre fueron designados como Constantes de Kaprekar), que surgen de la aplicación de un proceso elemental (la Operación de Kaprekar), que es el que se pide implementar aquí.
+
+La idea general de la Operación de Kaprekar es partir de un número entero inicial positivo en base 10, y aplicar sobre él en forma sucesiva los siguientes pasos:
+
+Obtener un número mayor, que resulte de ordenar en forma descendente los dígitos del número inicial.
+Obtener un número menor, que resulte de ordenar en forma ascendente los dígitos del número inicial.
+Restar mayor - menor.
+Repetir la operación sobre el valor obtenido en esa resta.
+Detener el proceso cuando se llegue a una Constante de Kaprekar.
+Dependiendo de la cantidad de dígitos que tenga el número inicial, se obtendrán distintas Constantes de Kaprekar. Si el número inicial es positivo y  de 4 dígitos, el proceso repetitivo anterior (en general) llevará a la obtención del número 6174. Ejemplo:
+
+inicial = 5423
+paso 1: 5432 - 2345 = 3087
+paso 2: 8730 - 378 = 8352
+paso 3: 8532 - 2358 = 6174
+Pero si se aplica otra vez el proceso sobre este último número el resultado será nuevamente 6174 (pues queda 7641 - 1467 = 6174). Los números a los que converge el proceso aplicando una y otra vez la Operación de Kaprekar, son los que se conocen como Constantes de Kaprekar. Para números enteros positivos de cuatro dígitos en base 10, el número 6174 es una Constante de Kaprekar que se obtiene siempre y cuando los dígitos del numero inicial no sean todos iguales y se retengan los ceros en el proceso. Si los dígitos fuesen todos iguales el proceso obviamente converge a 0 (y el 0 entonces es una Constante de Kaprekar trivial).
+
+En cuanto a la retención de los ceros en los cálculos, podemos ver con un ejemplo lo que ocurre. Si el número inicial fuese el 2301, entonces la resta (reteniendo los ceros) sería:
+
+inicial = 2301
+3210 - 0123 = 3210 - 123 = 3087 
+8730 - 378 = 8352
+8532 - 2358 = 6174
+y como puede ver, en este caso en tres pasos se llega al 6174. La retención del cero implica que si el número de partida tiene uno o más ceros, esos ceros se retienen en la formación del número mayor (dígitos ordenados de mayor a menor), aunque es irrelevante si se retienen o no en la formación del menor (dígitos ordenados de menor a mayor).
+
+Pero si se opta por NO retener los ceros, entonces deben eliminarse tanto en el mayor como en el menor:
+
+inicial = 2301
+321 - 123 = 198
+981 - 189 = 792
+972 - 279 = 693
+963 - 369 = 594
+954 - 459 = 495 
+954 - 459 = 495
+Y como se puede ver, si los números a lo largo del proceso son siempre de tres dígitos, entonces el proceso converge al número 495... que es una Constante de Kaprekar para números de tres dígitos diferentes. Para distintas cantidades de dígitos, el proceso podría converger a 0 o a constantes de Kaprekar diferentes a estas, o bien podría converger a un ciclo de varios números.
+
+Su tarea es desarrollar un programa que permita aplicar la Operación de Kaprekar (reteniendo los ceros) en todos los números positivos de 4 dígitos en base 10 (todos los números en [1000, 9999]) y obtenga los resultados generales que se piden a continuación:
+
+Cantidad de veces que el proceso se detuvo en 6174.
+Cantidad de veces que el proceso se detuvo en 0 (lea la observación que figura en el resultado 3 más abajo... vale acá también...)
+Longitud del ciclo más largo (en cantidad de vueltas o iteraciones) entre todos los números (puede saber de antemano cuánto dará este resultado simplemente explorando un poco la WEB o preguntándole a una IA... pero haga el programa de todos modos... no afloje...)
+Promedio entero de iteraciones empleadas para procesar todos los números (total de iteraciones // cantidad de números).
+Como verá, no le hemos pedido que elimine los ceros (ni debe hacerlo) al aplicar la Operación de Kaprekar, pues eso habría cambiado los resultados abriendo el juego a la aparición de otras constantes o de ciclos que harían más complejo el proceso. Pero cada estudiante puede (obviamente) desafiarse a sí mismo e intentar expandir el programa que aquí se pide, para eliminar los ceros y ver qué pasa. 
+
+Cada alumno tendrá 5 intentos disponibles para cargar sus respuestas correctas, y como siempre, quedará como nota final la mayor que haya obtenido.
+
+A continuación, le dejamos un breve y muy general esquema de pseudocódigo para el planteo de una función que aplica la Operación de Kaprekar sobre un número inicial tomado como parámetro, y retorna (para ese único número) la cantidad de pasos que empleó hasta converger, y la constante en la cuál convergió. Puede mirar este pseudocódigo si lo desea o le hace falta, o puede no mirarlo e intentar resolver el problema con sus propias ideas. Y por supuesto, este pseudocódigo no muestra el proceso para el Desafío 02 completo, sino solo para la función que aplica la operación a UN número. El estudiante deberá programar el resto y aplicar esta función (si decide usarla) en la forma en que crea conveniente:
+
+def kaprekar(inicial):
+    Sea la tupla constantes_krapekar = (0, 6174)
+    Sea actual = inicial
+    Sea pasos = 0
+    Mientras actual no pertenezca a la tupla constantes_krapekar:
+        Sea la lista digitos: agregar en digitos uno por uno los dígitos de num.
+        ordenar en forma descendente la lista digitos.
+        Sea mayor = el número completo representado por la lista digitos ordenada en forma descendente.
+
+        ordenar en forma ascendente la lista digitos.
+        Sea menor = el número completo representado por la lista digitos ordenada en forma ascendente.
+
+        Sea actual = mayor - menor
+        pasos += 1
+
+    Retornar pasos, actual
+Que lo disfruten. 

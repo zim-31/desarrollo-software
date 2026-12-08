@@ -1,0 +1,63 @@
+En este desafío se propone el desarrollo y prueba de un programa para resolver un problema de verificación de equilibrio del conjunto de símbolos de agrupamiento (paréntesis, corchetes, llaves) en una cadena que representa una expresión aritmética o lógica.
+
+Se tiene una cadena de caracteres que solo puede contener símbolos de agrupamiento (paréntesis, corchetes o llaves, abiertos o cerrados), dígitos, letras y símbolos de operadores aritméticos o lógicos. La consigna es analizar esa cadena, e informar si la misma tiene correctamente equilibrados los símbolos de agrupamiento, además de algún otro resultado que surgirá del mismo análisis. 
+
+Ejemplo 1: la cadena "[2*(3-a)]+b-(x+z)" está correctamente equilibrada: todo símbolo de agrupamiento abierto, tiene ubicado (en el orden correcto) su correspondiente símbolo de cierre.
+
+Ejemplo  2: la cadena "{[2*(3-a)]+b-(x+z)}/[(5+d)*(6+t)]" está correctamente equilibrada: todo símbolo de agrupamiento abierto, tiene ubicado (en el orden correcto) su correspondiente símbolo de cierre.
+
+Ejemplo  3: la cadena "{[2*(3-a])+b-(x+z)}/[(5+d)*(6+t)]" NO está correctamente equilibrada: los dos símbolos de apertura marcados en rojo, tienen incorrectamente ubicados sus símbolos de cierre (también marcados en rojo).
+
+Ejemplo  4: la cadena "{[2*(3-a)]+b-(x+z)}/[(5+d)*(6+t)]))]}" NO está correctamente equilibrada: si bien todo símbolo de agrupamiento abierto tiene ubicado (en el orden correcto) su correspondiente símbolo de cierre, resulta que en este caso aparecen símbolos de cierre de más (los resaltados en rojo).
+
+Ejemplo  5: la cadena "{[2*(3-a)]+b-(x+z)}/[(5+d)*(6+t)](([" NO está correctamente equilibrada: si bien hasta el primer paréntesis abierto marcado en rojo todo símbolo de agrupamiento abierto, tiene ubicado (en el orden correcto) su correspondiente símbolo de cierre, resulta que en este caso aparecen símbolos de apertura de más (los resaltados en rojo).
+
+Las cadenas a analizar serán 8(ocho) y vendrán todas en un archivo de texto simple llamado expresiones.txt (que puede descargar haciendo click aquí). Ese archivo contiene ocho líneas, y obviamente cada línea es una de las cadenas a analizar. Cada línea de separa de la siguiente con un salto de línea. Su tarea:
+
+a.) Cree un proyecto nuevo en PyCharm para desarrollar el programa que necesitará en este desafío.
+
+b.) Descargue el archivo expresiones.txt provisto por la Cátedra, e inclúyalo en el proyecto que acaba de crear.
+
+c.) Cree su programa dentro del proyecto, y en ese programa, asegúrese de que cuando abra el archivo de texto sea el archivo expresiones.txt que tiene en el proyecto.
+
+d.) El programa que desarrolle, debe abrir ese archivo, procesarlo línea por línea (es decir: cadena por cadena), y por cada cadena deberá ser capaz de indicar:
+
+    d.1) Si la cadena está correctamente equilibrada (Ok).
+
+    d.2) O bien, si está desequilibrada porque hay símbolos de cierre de más (Sobran cierres).
+
+    d.3) O bien, si está desequilibrada porque hay símbolos de apertura incorrectamente cerrados (Desequilibrio interno).
+
+    d.4) O bien, si está desequilibrada porque hay símbolos de apertura de más (Sobran aperturas).
+
+e.) En las preguntas que siguen en este desafío, se dará opción para que el estudiante elija alguna de esas alternativas, para cada una de las ocho cadenas que deben procesar.
+
+f.) Se incluye una pregunta conceptual extra para responder en relación al problema. Además, recuerden que al tratarse de un desafío de programación se les pide al final que suban el código fuente que hayan desarrollado, pero solo por razones de completitud de la tarea, y por si en algún momento fuese necesario hacer alguna revisión de ese fuente (por el motivo que sea).
+
+g.) Más abajo, en este mismo enunciado, se sugiere un algoritmo en pseudocódigo para resolver el problema usando una pila de caracteres para llevar a cabo el control (y es ESA solución la que nos interesa que intenten programar, más allá de que seguro existen muchas otras formas de hacerlo).
+
+h.)  Para el desarrollo de sus programa, los estudiantes pueden usar las herramientas y técnicas del lenguaje que consideren oportunas, sin restricción de ningún tipo. Solo resuélvanlo. Como quieran. Como puedan. Como les parezca.
+
+
+
+El esquema de pesudocódigo usando una pila sugerido para el algoritmo general podría ser el siguiente:
+Abrir el archivo de texto.
+Para cada expresion del archivo:
+    Crear una pila p inicialmente vacía.
+    Para cada símbolo s en la expresion:
+        Si s es de apertura:
+            Almacenarlo en la pila p.
+        sino:
+            Si s es de cierre:
+                Si la pila p está vacía:
+                    Mostrar "Sobran cierres" 
+                sino:
+                    Retirar de la pila p un valor y guardarlo en ps.
+                    Si s no es el opuesto de ps:
+                        Mostrar "Desequilibrio interno" 
+    Si la pila p no terminó vacía:
+        Mostrar "Sobran aperturas"
+    sino:
+        Mostrar "Ok"
+El algoritmo está basado en el uso de una pila para darle más fuerza a ese tema en la última parte del cursado. Es sencillo, aunque tiene algunos detalles que deberán analizar con calma para no complicarse innecesariamente. Piensen. Compartan ideas. Usen el Foro General del Curso para consultar. Pregunten en los grupos de WSP. No duerman. Ya falta poco. ¡Un esfuerzo más!
+

@@ -1,0 +1,46 @@
+Desarrolle un programa o script Python que permita cargar por teclado un número entero (que puede ser negativo, cero o positivo), de no más de tres dígitos.
+
+Obviamente, el número cargado estará en base 10 (es decir, estará compuesto por dígitos entre el 0 y 9). El programa debe convertir ese número en base 10, a su correspondiente valor en base 9 (es decir, un número en que los "dígitos" serán valores entre 0 y 8).
+
+Por ejemplo, si el número en base 10 cargado es 998, entonces el programa deberá mostrar el valor 1328 (que es el número 998 en base 10, convertido a base 9).
+
+Existen varias vías para hacer la conversión de un número en una base, a su correspondiente en otra base. La más difundida es la que se conoce como conversión por divisiones sucesivas: Si asumimos que la base de conversión es 9, se divide en forma entera al número original por 9. Si el cociente es mayor o igual a 9, se vuelve a dividir en forma entera el cociente parcial por 9, y así se prosigue hasta dar con un cociente menor a 9. Ese último cociente será el primer dígito de la izquierda del número cambiado de base. Y los otros dígitos se obtienen tomando los restos de las divisiones que se hicieron, en orden inverso al de las divisiones.
+
+Si tomamos el ejemplo del número original 998 en base 10, el proceso sería:
+
+ 998 // 9 = 110 con resto de 8.
+110 // 9  = 12   con resto de 2.
+12 // 9    = 1     con resto de 3.
+Y como el último cociente es 1 (menor a 9), el proceso se detiene allí. El número 998 (base 10) convertido a base 9 será 1328: el último cociente es el primer dígito, y los restos 3, 2 y 8 (en ese orden) serán los dígitos que faltan.
+
+Si el número de entrada fuese negativo, entonces se toma su valor absoluto (el valor en positivo), se convierte en forma normal como se acaba de describir, y al resultado final se le agrega el signo menos (o se le cambia el signo).
+
+Es relativamente simple probar (aunque no lo haremos aquí) que si el número de entrada (en base 10) tiene solo tres dígitos de largo (positivo o negativo, pero con no más de 3 dígitos), entonces incluso en el peor caso bastará con a lo sumo 3 divisiones para hacer la conversión. El ejemplo que hemos mostrado más arriba justamente necesita solo tres divisiones.
+
+En este primer desafío, asumiremos que el usuario cargará un número compuesto solo por dígitos del 0 al 9, y eventualmente un signo menos adelante. El alumno no debe preocuparse por casos extraños en el que usuario cargue letras o caracteres que no sean ni dígitos ni el signo menos. Pero sí podrá ocurrir que el usuario cargue un número de más de tres dígitos: si ese fuese el caso, el programa deberá mostrar un mensaje que diga "Valor no admitido".
+
+A los efectos de ayudar a organizar la ideas y favorecer que los alumnos puedan desarrollar un programa en forma rápida, les dejamos aquí una propuesta de solución en pseudocódigo. Los detalles finos de este proceso, obviamente, quedan a cargo de los estudiantes (un proceso en pseudocódigo, al fin y al cabo, es un organizador de ideas, pero luego hay que implementar esas ideas en un lenguaje de programación...)
+
+
+Proceso de conversión de base 10 a base 9:
+    1.) Cargar el valor en base 10 en la variable num_base_10.
+    2.) Si num_base_10 tiene tres o menos dígitos:
+            2.1.) Sea str_base_9 una cadena inicialmente vacía, para ir armando el número dígito a dígito.
+            2.2.) Si num_base_10 es negativo:
+                2.2.1.) Sea num_base_10 el valor absoluto del mismo num_base_10.
+                2.2.2.) Agregar un signo menos delante de la cadena str_base_9.
+
+            2.3.) Sea cociente1 = num_base_10 // 9
+            2.4.) Sea digito4 = num_base_10 % 9
+
+            2.5.) Sea cociente2 = cociente1 // 9
+            2.6.) Sea digito3 = cociente1 % 9
+
+            2.7.) Sea digito1 = cociente2 // 9
+            2.8.) Sea digito2 = cociente2 % 9
+
+            2.9.) Sea str_base_9 la concatenación de su valor anterior, más digito1, digito2, digito3 y digito4.
+            2.10.) Sea num_base_9 = conversión a int de la cadena str_base_9.
+            2.11.) Mostrar num_base_10
+        sino:
+            2.12.) Mostrar "Valor no admitido"
